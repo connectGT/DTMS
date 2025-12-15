@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DTMS Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f7f6;
+        }
+
+
+
+
+
+
+        .sidebar {
+            background-color: #2c3e50;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        .profile-img {
+            width: 100px;
+
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            object-fit: cover;
+
+            border: 3px solid white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+
+
+
+
+        .schedule-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        /* Calendar Styling */
+        .calendar-day {
+            height: 40px;
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        .today-highlight-cal {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            font-weight: bold;
+        }
+
+        .text-muted-cal {
+            color: #ccc;
+        }
+
+        /* Chatbox */
+        .chat-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        .chat-header {
+            background: #0d6efd;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .chat-body {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .msg {
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            border-radius: 15px;
+            max-width: 80%;
+            font-size: 0.9rem;
+        }
+
+        .bot-msg {
+            background: #e9ecef;
+            align-self: flex-start;
+        }
+
+        .user-msg {
+            background: #0d6efd;
+            color: white;
+            align-self: flex-end;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 sidebar">
+                <h3 class="text-center">DTMS</h3>
+                <p class="text-muted small text-center">Department Timetable</p>
+                <hr>
+                <div class="text-center mb-3">
+                    <img src="{{ url_for('static', filename='images/' + faculty['image_file']) }}" class="profile-img"
+                        alt="Profile">
+
+                    <h5>{{ faculty['name'] }}</h5>
+                    <p class="small text-white-50">{{ faculty['department'] }}</p>
+                </div>
+                <hr>
+                <div class="mt-auto">
+                    <a href="/logout" class="btn btn-danger w-100">Logout</a>
+                </div>
+            </div>
+
+            <div class="col-md-10 p-4">
+                <h2 class="mb-4">Academic Dashboard</h2>
+
+                {% if faculty['is_active'] == 1 %}
+
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="schedule-card">
+                            <h5 class="mb-3">📅 Classes (Starting {{ current_day }})</h5>
+                            <table class="table table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Day</th>
+                                        <th>Time</th>
+                                        <th>Subject</th>
+                                        <th>Batch</th>
+                                        <th>Room</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in schedule %}
+                                    <tr class="
+        {% if row['room'] == 'Rescheduled' %}table-success
+        {% elif row['day'] == current_day %}table-warning
+        {% endif %}
+    ">
+                                        <td>
+                                            {{ row['day'] }}
+                                            {% if row['day'] == current_day %} <span
+                                                class="badge bg-danger">Today</span>{% endif %}
+                                        </td>
+                                        <td>{{ row['time'] }}</td>
+                                        <td>
+                                            <strong>{{ row['subject'] }}</strong>
+                                            {% if row['room'] == 'Rescheduled' %}
+                                            <span class="badge bg-success ms-2">MOVED</span>
+                                            {% endif %}
+                                        </td>
+                                        <td><span class="badge bg-info text-dark">{{ row['batch'] }}</span></td>
+                                        <td>{{ row['room'] }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <div class="schedule-card">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="mb-0">🗓️ November 2025</h5>
+                                <span class="badge bg-light text-dark border">Sem I</span>
+                            </div>
+
+                            <table class="table table-bordered table-sm small text-center">
+                                <thead>
+                                    <tr class="table-light">
+                                        <th>Sun</th>
+                                        <th>Mon</th>
+                                        <th>Tue</th>
+                                        <th>Wed</th>
+                                        <th>Thu</th>
+                                        <th>Fri</th>
+                                        <th>Sat</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-muted-cal">26</td>
+                                        <td class="text-muted-cal">27</td>
+                                        <td class="text-muted-cal">28</td>
+                                        <td class="text-muted-cal">29</td>
+                                        <td class="text-muted-cal">30</td>
+                                        <td class="text-muted-cal">31</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-danger">2</td>
+                                        <td>3</td>
+                                        <td>4</td>
+                                        <td>5</td>
+                                        <td>6</td>
+                                        <td>7</td>
+                                        <td>8</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-danger">9</td>
+                                        <td>10</td>
+                                        <td>11</td>
+                                        <td>12</td>
+                                        <td>13</td>
+                                        <td>14</td>
+                                        <td>15</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-danger">16</td>
+                                        <td>17</td>
+                                        <td>18</td>
+                                        <td>19</td>
+                                        <td>20</td>
+                                        <td>21</td>
+                                        <td>22</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-danger">23</td>
+                                        <td>24</td>
+                                        <td>25</td>
+                                        <td>26</td>
+                                        <td class="{% if current_day == 'Thursday' %}today-highlight-cal{% endif %}">27
+                                        </td>
+                                        <td class="{% if current_day == 'Friday' %}today-highlight-cal{% endif %}">28
+                                        </td>
+                                        <td>29</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-danger">30</td>
+                                        <td class="text-muted-cal">1</td>
+                                        <td class="text-muted-cal">2</td>
+                                        <td class="text-muted-cal">3</td>
+                                        <td class="text-muted-cal">4</td>
+                                        <td class="text-muted-cal">5</td>
+                                        <td class="text-muted-cal">6</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="mt-3">
+                                <h6 class="border-bottom pb-2">📌 Key Dates:</h6>
+                                <ul class="list-group list-group-flush small">
+                                    <li class="list-group-item"><strong>Dec 05:</strong> 🏁 Teaching Ends</li>
+                                    <li class="list-group-item text-danger"><strong>Dec 11:</strong> 📝 Major Exams
+                                        Start</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% else %}
+                <div class="text-center mt-5"
+                    style="padding: 50px; background: white; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <div style="font-size: 80px;">🔒</div>
+                    <h3 class="mt-3 text-secondary">Schedule Not Available</h3>
+                    <p class="text-muted">The administrator has not uploaded the semester schedule for your department
+                        yet.</p>
+                    <button class="btn btn-outline-primary mt-3" onclick="location.reload()">🔄 Check for
+                        Updates</button>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-box">
+        <div class="chat-header" onclick="toggleChat()">🤖 DTMS Assistant</div>
+        <div class="chat-body" id="chatBody">
+            <div class="msg bot-msg">Hello {{ faculty['name'].split()[1] }}!</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="userInput" class="form-control form-control-sm" placeholder="Type here..."
+                onkeypress="handleEnter(event)">
+            <button class="btn btn-primary btn-sm ms-2" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            let input = document.getElementById("userInput");
+            let message = input.value;
+            if (!message) return;
+            let chatBody = document.getElementById("chatBody");
+            chatBody.innerHTML += `<div class="msg user-msg">${message}</div>`;
+            input.value = "";
+            chatBody.scrollTop = chatBody.scrollHeight;
+            let loadingId = "loading-" + Date.now();
+            chatBody.innerHTML += `<div class="msg bot-msg text-muted" id="${loadingId}">...</div>`;
+            chatBody.scrollTop = chatBody.scrollHeight;
+            fetch('/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: message })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById(loadingId).remove();
+                    chatBody.innerHTML += `<div class="msg bot-msg">${data.response}</div>`;
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                });
+        }
+        function handleEnter(e) { if (e.key === 'Enter') sendMessage(); }
+    </script>
+
+</body>
+
+</html>

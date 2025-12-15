@@ -1,0 +1,38 @@
+day,time,subject,faculty_id,room
+Monday,10:00,Engineering Mathematics,4,Room-112
+Monday,11:00,Problem Solving (Python),1,Room-112
+Monday,12:00,Elements of Electrical Engg,3,Room-112
+Monday,13:00,LUNCH BREAK,1,Cafeteria
+Monday,14:00,Python Lab (Batch A),1,Lab-1
+Monday,15:00,Python Lab (Batch A),1,Lab-1
+Monday,16:00,Micro Project Work,1,Lab-1
+Monday,17:00,Free,1,NA
+Tuesday,10:00,Problem Solving (Python),1,Room-112
+Tuesday,11:00,Data Structures Intro,2,Room-112
+Tuesday,12:00,Engineering Mathematics,4,Room-112
+Tuesday,13:00,LUNCH BREAK,1,Cafeteria
+Tuesday,14:00,Engineering Graphics,6,Workshop-Hall
+Tuesday,15:00,Engineering Graphics,6,Workshop-Hall
+Tuesday,16:00,Library Period,6,Central-Lib
+Tuesday,17:00,Free,1,NA
+Wednesday,10:00,Electrical Science,3,Room-112
+Wednesday,11:00,Communication Skills,6,Room-112
+Wednesday,12:00,Problem Solving (Python),1,Room-112
+Wednesday,13:00,LUNCH BREAK,1,Cafeteria
+Wednesday,14:00,Computer Workshop,5,Lab-2
+Wednesday,15:00,Computer Workshop,5,Lab-2
+Wednesday,16:00,Sports Activity,5,Sports-Ground
+Wednesday,17:00,Free,1,NA
+Thursday,10:00,Data Structures,2,Room-112
+Thursday,11:00,Engineering Mathematics,4,Room-112
+Thursday,12:00,Communication Skills,6,Room-112
+Thursday,13:00,LUNCH BREAK,1,Cafeteria
+Thursday,14:00,Hard Lab (Electrical),3,Lab-3
+Thursday,15:00,Hard Lab (Electrical),3,Lab-3
+Thursday,16:00,Mentor Meeting (Dr. NJ),1,Staff-Room
+Friday,10:00,Python Lecture,1,Room-112
+Friday,11:00,Electrical Science,3,Room-112
+Friday,12:00,Engineering Mathematics,4,Room-112
+Friday,13:00,LUNCH BREAK,1,Cafeteria
+Friday,14:00,Soft Skills Workshop,6,Seminar-Hall
+Friday,15:00,Soft Skills Workshop,6,Seminar-Hall
